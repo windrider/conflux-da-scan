@@ -1,0 +1,58 @@
+{
+	"name": "conflux-da-scan",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"packageManager": "pnpm@11.17.0",
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"scripts": {
+		"dev": "concurrently -k -n web,proxy -c cyan,magenta \"vite --host\" \"tsx watch server/da-proxy.ts\"",
+		"dev:web": "vite --host",
+		"dev:proxy": "tsx watch server/da-proxy.ts",
+		"build": "tsc -b && vite build",
+		"start": "tsx server/da-proxy.ts",
+		"serve": "DA_SERVE_DIST=1 DA_BIND=0.0.0.0 DA_PROXY_PORT=8080 tsx server/da-proxy.ts",
+		"preview": "vite preview",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"typecheck": "tsc -b --pretty false"
+	},
+	"dependencies": {
+		"@grpc/grpc-js": "1.14.3",
+		"@grpc/proto-loader": "0.8.0",
+		"@radix-ui/react-select": "2.3.7",
+		"@rainbow-me/rainbowkit": "2.2.11",
+		"@tanstack/react-query": "5.101.4",
+		"@tanstack/react-router": "1.170.18",
+		"clsx": "2.1.1",
+		"cors": "2.8.5",
+		"express": "5.1.0",
+		"i18next": "26.3.6",
+		"i18next-browser-languagedetector": "8.2.1",
+		"lucide-react": "1.27.0",
+		"react": "19.2.8",
+		"react-dom": "19.2.8",
+		"react-i18next": "17.0.11",
+		"viem": "2.55.10",
+		"wagmi": "2.19.5"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.5",
+		"@tailwindcss/vite": "4.3.3",
+		"@tanstack/router-plugin": "1.168.23",
+		"@types/cors": "2.8.19",
+		"@types/express": "5.0.3",
+		"@types/node": "24.13.3",
+		"@types/react": "19.2.17",
+		"@types/react-dom": "19.2.3",
+		"@vitejs/plugin-react": "6.0.4",
+		"concurrently": "9.2.1",
+		"tailwindcss": "4.3.3",
+		"tsx": "4.23.1",
+		"typescript": "5.9.3",
+		"vite": "8.1.5",
+		"vite-plugin-node-polyfills": "0.28.0"
+	}
+}

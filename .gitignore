@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.playwright-cli/
+output/playwright/
+.env.local
+.env.*.local
+.DS_Store
+.superpowers/
+.tanstack/
